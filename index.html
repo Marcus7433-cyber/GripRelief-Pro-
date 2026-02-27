@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GripRelief Pro™ | Hand-Shaped Trapezius Massager</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#07090a;color:#fff;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+:root{
+  --black:#07090a;--dark:#0d1210;--card:#131c14;--card2:#192117;--border:#243022;
+  --forest:#1a3020;--green:#3a7d44;--glight:#4e9e5a;--gbright:#5ec96e;
+  --gglow:rgba(58,125,68,.18);--muted:#6b8570;--text:#c8d8c9;--gold:#f0c040;--offwhite:#f3f7f3;
+}
+
+/* ANNOUNCEMENT */
+.ann{background:linear-gradient(90deg,var(--green),var(--forest));color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.3px}
+
+/* NAV */
+.nav{background:rgba(7,9,10,.96);backdrop-filter:blur(10px);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff}
+.logo span{color:var(--gbright)}
+.nav-btn{background:var(--green);color:#fff;border:none;padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;transition:background .2s}
+.nav-btn:hover{background:var(--glight)}
+
+/* LAYOUT */
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0;background:var(--black)}
+.sec-dark{padding:56px 0;background:var(--dark)}
+.sec-forest{padding:56px 0;background:var(--forest)}
+.sec-light{padding:56px 0;background:var(--offwhite)}
+
+/* CHIPS */
+.chip{display:inline-block;background:var(--gglow);border:1px solid rgba(58,125,68,.35);color:var(--gbright);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:14px}
+.chip.solid{background:var(--green);border-color:var(--green);color:#fff}
+.chip.dim{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.5)}
+
+/* HEADINGS */
+h2{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.15;margin-bottom:12px;color:#fff}
+h2 em{font-style:normal;color:var(--gbright)}
+h2.dark{color:#0a0a0f}
+h2.dark em{color:var(--green)}
+.sub{color:var(--muted);font-size:15px;line-height:1.75}
+.sub.light{color:#4a6050}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#0d1210 0%,var(--black) 100%);padding:48px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:min(700px,120vw);height:380px;background:radial-gradient(ellipse,rgba(58,125,68,.11) 0%,transparent 70%);pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--gglow);border:1px solid rgba(58,125,68,.35);color:var(--gbright);padding:6px 16px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,6.5vw,54px);font-weight:800;line-height:1.1;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--gbright)}
+.hero-sub{color:var(--text);font-size:15px;max-width:520px;margin:0 auto 24px;line-height:1.75}
+.stars-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.stars{color:var(--gold);font-size:17px}
+.stars-txt{color:var(--text);font-size:13px}
+.stars-txt strong{color:#fff}
+.pill{background:rgba(58,125,68,.15);border:1px solid rgba(58,125,68,.3);color:var(--gbright);font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px}
+
+/* HERO IMAGE */
+.hero-img-wrap{position:relative;width:100%;max-width:460px;margin:0 auto 32px}
+.hero-img-wrap img{width:100%;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 50px rgba(58,125,68,.1)}
+.fbadge{position:absolute;background:var(--green);color:#fff;font-weight:700;font-size:12px;padding:7px 13px;border-radius:10px;box-shadow:0 4px 16px rgba(58,125,68,.4);white-space:nowrap}
+.fb1{top:14px;left:-4px}
+.fb2{top:14px;right:-4px;background:var(--card2);border:1px solid var(--border)}
+.fb3{bottom:18px;left:50%;transform:translateX(-50%);background:rgba(13,18,16,.92);border:1px solid rgba(58,125,68,.35)}
+
+/* PRICE */
+.price-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:460px;margin:0 auto 20px}
+.price-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.price-now{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:#fff;line-height:1}
+.price-was{font-size:20px;color:var(--muted);text-decoration:line-through}
+.price-chip{background:rgba(58,125,68,.2);color:var(--gbright);font-size:13px;font-weight:700;padding:4px 11px;border-radius:8px;border:1px solid rgba(58,125,68,.3)}
+.price-note{color:var(--muted);font-size:13px;text-align:center}
+.price-note strong{color:var(--gbright)}
+
+/* CTA */
+.cta-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:460px;margin:0 auto}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--green) 0%,#2a5e32 100%);color:#fff;border:none;padding:17px 28px;border-radius:14px;font-size:17px;font-weight:700;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 28px rgba(58,125,68,.35);position:relative;overflow:hidden}
+.cta::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 2.5s infinite}
+@keyframes shine{0%{left:-100%}100%{left:220%}}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(58,125,68,.5)}
+.trust-mini{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:500}
+
+/* PROOF BAR */
+.proof-bar{background:var(--forest);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pi-item{text-align:center}
+.pi-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gbright);line-height:1}
+.pi-lbl{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+
+/* PROBLEM */
+.story-box{background:rgba(58,125,68,.07);border:1px solid rgba(58,125,68,.2);border-radius:14px;padding:20px;margin-top:24px}
+.story-box p{color:var(--text);font-size:15px;line-height:1.8}
+.pain-list{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.pain-item{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:border-color .2s}
+.pain-item:hover{border-color:rgba(58,125,68,.4)}
+.pain-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.pain-body h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.pain-body p{font-size:14px;color:var(--muted);line-height:1.6}
+.solution-box{background:linear-gradient(135deg,var(--forest) 0%,var(--card) 100%);border:1px solid rgba(58,125,68,.3);border-radius:14px;padding:22px;margin-top:20px;text-align:center}
+.solution-box h3{font-family:'Syne',sans-serif;font-size:17px;color:#fff;margin-bottom:8px}
+.solution-box p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* HOW IT WORKS */
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:border-color .25s}
+.step:hover{border-color:rgba(58,125,68,.45)}
+.s-num{width:40px;height:40px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;box-shadow:0 4px 12px rgba(58,125,68,.3)}
+.s-body h4{color:#fff;font-weight:700;font-size:15px;margin-bottom:5px}
+.s-body p{color:var(--muted);font-size:14px;line-height:1.65}
+
+/* IMAGE SHOWCASE */
+.img-showcase{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.img-showcase img{width:100%;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.img-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.img-row img{border-radius:12px;width:100%}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 14px;text-align:center;transition:all .25s}
+.feat-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.feat-icon{font-size:26px;margin-bottom:8px}
+.feat-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* BEFORE / AFTER */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.ba-side{padding:18px 14px;border-radius:14px}
+.ba-before{background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.2)}
+.ba-after{background:rgba(58,125,68,.1);border:1px solid rgba(58,125,68,.3)}
+.ba-label{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+.ba-before .ba-label{color:#f87171}
+.ba-after .ba-label{color:var(--gbright)}
+.ba-list{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text)}
+.ba-before .ba-list li::before{content:'✗ ';color:#f87171;font-weight:700}
+.ba-after .ba-list li::before{content:'✓ ';color:var(--gbright);font-weight:700}
+
+/* BENEFITS */
+.ben-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.ben{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:13px;transition:all .2s}
+.ben:hover{border-color:rgba(58,125,68,.4);background:rgba(58,125,68,.05)}
+.ben-emoji{font-size:24px;flex-shrink:0}
+.ben-body h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:3px}
+.ben-body p{color:var(--muted);font-size:13px;line-height:1.5}
+
+/* REVIEWS */
+.rv-counter{background:linear-gradient(135deg,var(--green) 0%,var(--forest) 100%);border-radius:14px;padding:26px 20px;text-align:center;margin-top:24px;box-shadow:0 8px 28px rgba(58,125,68,.3)}
+.rv-num{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;color:#fff;line-height:1}
+.rv-lbl{font-size:14px;color:rgba(255,255,255,.85);margin-top:6px}
+.reviews{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.rv-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.rv-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rv-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+.rv-name{font-weight:700;font-size:14px;color:#0a0a0f}
+.rv-meta{font-size:12px;color:#94a3b8}
+.rv-stars{color:var(--gold);font-size:13px;margin-bottom:8px}
+.rv-txt{font-size:14px;color:#475569;line-height:1.7}
+.rv-badge{display:inline-flex;align-items:center;gap:4px;background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a;font-size:11px;font-weight:700;padding:3px 8px;border-radius:50px;margin-top:10px}
+
+/* TRUST */
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.tc{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.tc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.tc-icon{font-size:28px;margin-bottom:8px}
+.tc-title{font-size:13px;font-weight:700;color:#0a0a0f;margin-bottom:4px}
+.tc-text{font-size:12px;color:#64748b;line-height:1.5}
+.pay-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:16px;text-align:center;margin-top:12px}
+.pay-box p{font-size:11px;color:#94a3b8;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.pay-icons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.pay-badge{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:5px 11px;font-size:12px;font-weight:700;color:#475569}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.faq-item{border:1px solid #e2e8f0;border-radius:13px;overflow:hidden;background:#fff}
+.faq-q{padding:16px 18px;font-size:14px;font-weight:700;color:#0a0a0f;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s;user-select:none}
+.faq-q:hover{background:#f8fafc}
+.faq-q.open{color:var(--green)}
+.faq-arr{font-size:14px;transition:transform .3s;color:#94a3b8}
+.faq-q.open .faq-arr{transform:rotate(180deg);color:var(--green)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-a.show{max-height:200px;padding:0 18px 16px}
+.faq-a p{font-size:14px;color:#64748b;line-height:1.7}
+
+/* BUNDLE */
+.urgency-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:24px}
+.urg-lbl{color:var(--gbright);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px}
+.timer{display:flex;justify-content:center;align-items:flex-end;gap:8px}
+.t-block{text-align:center}
+.t-num{width:56px;height:56px;background:var(--green);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:26px;font-weight:800;box-shadow:0 4px 12px rgba(58,125,68,.3)}
+.t-lbl{font-size:10px;color:var(--muted);font-weight:600;margin-top:4px;letter-spacing:.4px}
+.t-sep{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green);padding-bottom:10px}
+.bundle-grid{display:flex;flex-direction:column;gap:12px}
+.bc{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:20px;position:relative;transition:border-color .25s,box-shadow .25s}
+.bc.pop{border-color:var(--green);box-shadow:0 8px 28px rgba(58,125,68,.2)}
+.pop-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:3px 14px;border-radius:50px;letter-spacing:.4px;white-space:nowrap}
+.bc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.bc-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#fff}
+.bc-qty{font-size:13px;color:var(--muted)}
+.bc-pr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bc-price{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff}
+.bc-orig{font-size:15px;color:var(--muted);text-decoration:line-through}
+.bc-save{background:rgba(58,125,68,.2);color:var(--gbright);font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;border:1px solid rgba(58,125,68,.3)}
+.bc-perks{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.bc-perks li{font-size:13px;color:var(--muted)}
+.bc-perks li::before{content:"✓  ";color:var(--gbright);font-weight:700}
+.bc-btn{width:100%;padding:13px;border:2px solid var(--green);background:transparent;color:var(--gbright);font-size:14px;font-weight:700;border-radius:11px;transition:all .2s}
+.bc-btn:hover,.bc.pop .bc-btn{background:var(--green);color:#fff}
+
+/* FINAL CTA */
+.final-sec{background:linear-gradient(180deg,var(--dark) 0%,var(--black) 100%);padding:64px 0;text-align:center;position:relative;overflow:hidden}
+.final-sec::before{content:'';position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse,rgba(58,125,68,.11) 0%,transparent 70%);pointer-events:none}
+.guarantee{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:20px;max-width:460px;margin:24px auto;text-align:left;display:flex;gap:14px;align-items:flex-start}
+.g-icon{font-size:32px;flex-shrink:0}
+.g-txt h4{color:#fff;font-size:15px;font-weight:700;margin-bottom:5px}
+.g-txt p{color:var(--muted);font-size:13px;line-height:1.65}
+
+/* FOOTER */
+footer{background:var(--black);padding:30px 20px;text-align:center;border-top:1px solid var(--border)}
+.f-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:14px}
+.f-logo span{color:var(--gbright)}
+.f-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.f-links a{color:var(--muted);font-size:13px;transition:color .2s}
+.f-links a:hover{color:var(--gbright)}
+.f-copy{color:#2a3a2c;font-size:12px;line-height:1.7}
+
+/* STICKY */
+.sticky{position:fixed;bottom:0;left:0;right:0;background:var(--dark);border-top:1px solid var(--border);padding:12px 20px;z-index:99;box-shadow:0 -4px 20px rgba(0,0,0,.4);transform:translateY(100%);transition:transform .38s ease;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sticky.on{transform:translateY(0)}
+.s-price{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff}
+.s-orig{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px}
+.s-sub{color:var(--gbright);font-size:11px;font-weight:600;margin-top:2px}
+.s-btn{background:var(--green);color:#fff;border:none;padding:12px 20px;border-radius:11px;font-size:14px;font-weight:700;white-space:nowrap;flex-shrink:0}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .65s ease forwards}
+.d1{animation-delay:.10s;opacity:0}.d2{animation-delay:.20s;opacity:0}.d3{animation-delay:.32s;opacity:0}.d4{animation-delay:.44s;opacity:0}
+
+/* RESPONSIVE */
+@media(max-width:400px){.proof-bar{grid-template-columns:repeat(2,1fr)}.ba-grid{grid-template-columns:1fr}}
+@media(min-width:640px){.feat-grid{grid-template-columns:repeat(4,1fr)}.trust-grid{grid-template-columns:repeat(4,1fr)}.reviews{display:grid;grid-template-columns:1fr 1fr}.bundle-grid{flex-direction:row}.bc{flex:1}}
+</style>
+</head>
+<body>
+
+<div class="ann">🌿 LIMITED OFFER: 50% OFF + Free Shipping Today Only &nbsp;|&nbsp; 14,163+ Orders</div>
+
+<nav class="nav">
+  <div class="logo">GripRelief<span>Pro™</span></div>
+  <a href="#buy-now" class="nav-btn">🛒 Order Now</a>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="eyebrow fu">🌿 World's #1 Hand-Shaped Massager</div>
+    <h1 class="fu d1">Your Shoulders Are Screaming.<br>Give Them <em>Real Relief.</em></h1>
+    <p class="hero-sub fu d2">The Bionic Trapezius Massager uses patented hand-shaped silicone fingers to grip, knead, and lift your muscles exactly like a professional masseuse — across 6 body zones.</p>
+    <div class="stars-row fu d2">
+      <span class="stars">★★★★★</span>
+      <span class="stars-txt"><strong>4.9/5</strong> · 14,163+ verified orders</span>
+      <span class="pill">✓ 714g · Brushless Motor</span>
+    </div>
+    <div class="hero-img-wrap fu d3">
+      <img src="https://res.cloudinary.com/dvseisufx/image/upload/v1772200938/Sa114ba242bb64045ad72824510d0b49fd_s2oqgx.jpg" alt="GripRelief Pro Hand-Shaped Trapezius Massager">
+      <div class="fbadge fb1">🖐️ Hand-Shaped</div>
+      <div class="fbadge fb2">🔥 Heat Therapy</div>
+      <div class="fbadge fb3">⚡ 6 Body Zones</div>
+    </div>
+    <div class="price-box fu d4" id="buy">
+      <div class="price-row">
+        <div class="price-now">$59.99</div>
+        <div class="price-was">$119.99</div>
+        <div class="price-chip">SAVE 50%</div>
+      </div>
+      <p class="price-note">Free shipping included · <strong>Ships within 24 hrs</strong></p>
+    </div>
+    <div class="cta-wrap fu d4">
+      <a href="#buy-now" class="cta">🛒 Get Yours Today — $59.99</a>
+      <div class="trust-mini">
+        <span class="ti">🔒 Secure</span>
+        <span class="ti">🔄 30-Day Guarantee</span>
+        <span class="ti">🚚 Free Shipping</span>
+        <span class="ti">⭐ 4.9 Stars</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="pi-item"><div class="pi-num">14K+</div><div class="pi-lbl">Orders</div></div>
+  <div class="pi-item"><div class="pi-num">4.9★</div><div class="pi-lbl">Rating</div></div>
+  <div class="pi-item"><div class="pi-num">98%</div><div class="pi-lbl">Recommend</div></div>
+  <div class="pi-item"><div class="pi-num">30d</div><div class="pi-lbl">Guarantee</div></div>
+</div>
+
+<!-- 2. PROBLEM -->
+<section class="sec-dark">
+  <div class="wrap">
+    <div class="chip dim">THE REAL PROBLEM</div>
+    <h2>Your Neck & Shoulders Are <em>Silently Suffering</em></h2>
+    <div class="story-box">
+      <p>You wake up and feel it immediately — that tight, knotted pain across your trapezius. You stretch, maybe take a painkiller. You sit at your desk and the tension builds right back up. You try a foam roller, a heating pad, a $150 massage. Relief lasts maybe an hour. Then it's back. <strong style="color:#fff;">Nothing seems to actually fix it.</strong></p>
+    </div>
+    <ul class="pain-list">
+      <li class="pain-item"><div class="pain-icon">😫</div><div class="pain-body"><h4>Chronic trapezius & neck tightness</h4><p>Desk work, phone use, and bad posture overload your traps daily — tightening into painful knots no foam roller can reach.</p></div></li>
+      <li class="pain-item"><div class="pain-icon">💸</div><div class="pain-body"><h4>Wasting $100–$300/month on massages</h4><p>Professional massages are expensive, hard to book, and the relief only lasts a day or two before you need another one.</p></div></li>
+      <li class="pain-item"><div class="pain-icon">😴</div><div class="pain-body"><h4>Shoulder pain destroying your sleep</h4><p>Tight traps before bed mean tossing, turning, and waking up just as exhausted as the night before.</p></div></li>
+      <li class="pain-item"><div class="pain-icon">📱</div><div class="pain-body"><h4>Tech neck getting worse every year</h4><p>Forward-head posture adds 20–60 lbs of load to your spine. Every month without treatment it compounds.</p></div></li>
+    </ul>
+    <p style="text-align:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin:24px 0 8px;">There is a smarter solution</p>
+    <div class="solution-box">
+      <h3>🖐️ Finally — a massager that works exactly like human hands.</h3>
+      <p>The GripRelief Pro™ mimics the pinch-and-lift technique of a skilled massage therapist with silicone hand-shaped fingers that wrap around your muscles and knead out every knot — at home, in 10 minutes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SOLUTION -->
+<section class="sec-forest">
+  <div class="wrap">
+    <div class="chip">HOW IT WORKS</div>
+    <h2>Bionic Hands. <em>Real Results.</em></h2>
+    <p class="sub">Engineered to replicate the exact grip, knead, and pressure techniques of professional massage therapists — across 6 different body zones.</p>
+    <div class="img-showcase">
+      <img src="https://res.cloudinary.com/dvseisufx/image/upload/v1772200939/S40b09acb27c449648897846de663b803m_pwitw2.jpg" alt="Upgraded finger massage technique">
+      <div class="img-row">
+        <img src="https://res.cloudinary.com/dvseisufx/image/upload/v1772200937/S1d22e38e46df446486c07a63e4faa2d2c.jpg_960x960q75.jpg__vmbcwe.avif" alt="GripRelief Pro product">
+        <img src="https://res.cloudinary.com/dvseisufx/image/upload/v1772200940/S99448116667846b48bd91e9d918135aeS_ozfbco.jpg" alt="Multiple body zones">
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="s-num">1</div><div class="s-body"><h4>🖐️ 8 Upper Fingers — Deep Neck Kneading</h4><p>8 elongated silicone fingers grip both sides of your cervical spine and trapezius simultaneously, kneading in rotation to cover every inch of tension.</p></div></div>
+      <div class="step"><div class="s-num">2</div><div class="s-body"><h4>👍 Bottom Thumbs — Lift & Press Traps</h4><p>Two firm thumb nodes press upward into the trapezius — lifting and releasing the muscle exactly like a therapist uses thumbs for targeted deep tissue work.</p></div></div>
+      <div class="step"><div class="s-num">3</div><div class="s-body"><h4>🔥 Optional Heat Therapy</h4><p>Activate gentle warmth to dilate blood vessels, boost circulation, and amplify the relaxation effect for faster, deeper relief.</p></div></div>
+      <div class="step"><div class="s-num">4</div><div class="s-body"><h4>📍 6 Body Zones — One Device</h4><p>Strap it to your Shoulder & Neck, Back & Waist, Arm, Calf, or Thigh — all major muscle groups, one versatile device.</p></div></div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🖐️</div><div class="feat-name">Bionic Hands</div><div class="feat-desc">8 fingers + 2 thumbs for real massage</div></div>
+      <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-name">Brushless Motor</div><div class="feat-desc">Whisper-quiet & powerful</div></div>
+      <div class="feat-card"><div class="feat-icon">🔋</div><div class="feat-name">USB Rechargeable</div><div class="feat-desc">Wireless — use anywhere</div></div>
+      <div class="feat-card"><div class="feat-icon">🎚️</div><div class="feat-name">6 Speed Levels</div><div class="feat-desc">Gentle to deep tissue</div></div>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-side ba-before">
+        <div class="ba-label">Before</div>
+        <ul class="ba-list"><li>Wakes up stiff</li><li>Shoulder pain all day</li><li>Expensive massages</li><li>Poor sleep quality</li><li>Forward head posture</li><li>Tension headaches</li></ul>
+      </div>
+      <div class="ba-side ba-after">
+        <div class="ba-label">After</div>
+        <ul class="ba-list"><li>Wakes up refreshed</li><li>Free-moving shoulders</li><li>Home relief in minutes</li><li>Deep restful sleep</li><li>Improved posture</li><li>Clear focused mind</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BENEFITS -->
+<section class="sec-dark">
+  <div class="wrap">
+    <div class="chip dim">WHY GRIPRELIEFPRO™</div>
+    <h2>8 Life-Changing <em>Benefits</em></h2>
+    <div class="ben-list">
+      <div class="ben"><div class="ben-emoji">🖐️</div><div class="ben-body"><h4>Real hand-like massage at home</h4><p>The only massager with bionic hands that grip, knead, and lift — not just vibrate.</p></div></div>
+      <div class="ben"><div class="ben-emoji">💰</div><div class="ben-body"><h4>Save $100–$300 every month</h4><p>One $59.99 device replaces endless massage bookings. Pays for itself in a single session.</p></div></div>
+      <div class="ben"><div class="ben-emoji">🎯</div><div class="ben-body"><h4>Targets 6 different body zones</h4><p>Shoulder, neck, back, waist, arm, calf, thigh — all covered with one adjustable device.</p></div></div>
+      <div class="ben"><div class="ben-emoji">😴</div><div class="ben-body"><h4>Better, deeper sleep every night</h4><p>10 minutes before bed releases tension and activates your body's natural relaxation response.</p></div></div>
+      <div class="ben"><div class="ben-emoji">🧠</div><div class="ben-body"><h4>Clearer focus, less brain fog</h4><p>Released neck tension improves blood flow, boosting oxygen to the brain for sharper thinking.</p></div></div>
+      <div class="ben"><div class="ben-emoji">✈️</div><div class="ben-body"><h4>Lightweight at just 714g — use anywhere</h4><p>Office, couch, hotel, or airplane — relief wherever your day takes you.</p></div></div>
+      <div class="ben"><div class="ben-emoji">🤫</div><div class="ben-body"><h4>Ultra-quiet brushless motor</h4><p>So quiet you can use it during a meeting, watching TV, or as you fall asleep.</p></div></div>
+      <div class="ben"><div class="ben-emoji">❤️</div><div class="ben-body"><h4>Stress relief & better mood</h4><p>Massage is clinically linked to reduced cortisol and increased serotonin — a genuinely better day.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SOCIAL PROOF -->
+<section class="sec-light">
+  <div class="wrap">
+    <div class="chip solid">REAL PEOPLE. REAL RESULTS.</div>
+    <h2 class="dark">What Our Customers Are <em>Saying</em></h2>
+    <p class="sub light">14,163+ verified orders · Rated 4.9/5 worldwide</p>
+    <div class="rv-counter">
+      <div class="rv-num">14,163+</div>
+      <div class="rv-lbl">✨ People experiencing pain-free days with GripRelief Pro™</div>
+    </div>
+    <div class="reviews">
+      <div class="rv-card">
+        <div class="rv-head"><div class="rv-av" style="background:linear-gradient(135deg,#3a7d44,#2a5e32)">LM</div><div><div class="rv-name">Lauren M.</div><div class="rv-meta">Verified Buyer · Austin, TX</div></div></div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-txt">"I work at a desk 9 hours a day and my traps were completely destroyed. Used this for a week and the knot I've had for 3 years literally disappeared. The hand-shaped fingers feel exactly like a real massage. Genuinely life-changing."</p>
+        <div class="rv-badge">✓ Verified Purchase</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-head"><div class="rv-av" style="background:linear-gradient(135deg,#0891b2,#0e7490)">JK</div><div><div class="rv-name">James K.</div><div class="rv-meta">Verified Buyer · London, UK</div></div></div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-txt">"Bought it for my lower back — it's incredible. The straps keep it in place and the kneading is exactly what I needed. My physio asked to see it and now recommends it to all her patients."</p>
+        <div class="rv-badge">✓ Verified Purchase</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-head"><div class="rv-av" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">AN</div><div><div class="rv-name">Aisha N.</div><div class="rv-meta">Verified Buyer · Toronto, CA</div></div></div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-txt">"I bought the family pack for me, my husband, and my mom. We're all obsessed. My mom cancelled her weekly massage appointments. This pays for itself in 20 minutes."</p>
+        <div class="rv-badge">✓ Verified Purchase</div>
+      </div>
+      <div class="rv-card">
+        <div class="rv-head"><div class="rv-av" style="background:linear-gradient(135deg,#dc2626,#b91c1c)">RT</div><div><div class="rv-name">Ryan T.</div><div class="rv-meta">Verified Buyer · Sydney, AU</div></div></div>
+        <div class="rv-stars">★★★★☆</div>
+        <p class="rv-txt">"The heat + massage combo on my calves after a run is amazing. Takes a few sessions for long-term results but immediate relief is real. Build quality is impressive — feels premium."</p>
+        <div class="rv-badge">✓ Verified Purchase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TRUST -->
+<section class="sec-light" style="padding-top:0">
+  <div class="wrap">
+    <div class="chip solid">SHOP WITH CONFIDENCE</div>
+    <h2 class="dark">Every Order is <em>100% Protected</em></h2>
+    <div class="trust-grid">
+      <div class="tc"><div class="tc-icon">🛡️</div><div class="tc-title">30-Day Money-Back</div><div class="tc-text">Not satisfied? Full refund. No questions. No hassle.</div></div>
+      <div class="tc"><div class="tc-icon">🔒</div><div class="tc-title">SSL Secure Checkout</div><div class="tc-text">256-bit encryption on every transaction.</div></div>
+      <div class="tc"><div class="tc-icon">🚚</div><div class="tc-title">Free Fast Shipping</div><div class="tc-text">Ships in 24hrs. Arrives in 5–8 business days.</div></div>
+      <div class="tc"><div class="tc-icon">💬</div><div class="tc-title">24/7 Support</div><div class="tc-text">support@griprelief.com</div></div>
+    </div>
+    <div class="pay-box">
+      <p>Accepted Payment Methods</p>
+      <div class="pay-icons">
+        <div class="pay-badge">VISA</div><div class="pay-badge">Mastercard</div><div class="pay-badge">PayPal</div>
+        <div class="pay-badge">Apple Pay</div><div class="pay-badge">Google Pay</div><div class="pay-badge">Shop Pay</div>
+      </div>
+    </div>
+    <div style="margin-top:40px">
+      <div class="chip solid">FAQ</div>
+      <h2 class="dark">Common <em>Questions</em></h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">How quickly will I feel relief? <span class="faq-arr">▼</span></div><div class="faq-a"><p>Most customers feel immediate relief within their first 10-minute session. Significant reduction in chronic knots typically happens within 5–7 days of daily use.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I use it on areas besides my neck? <span class="faq-arr">▼</span></div><div class="faq-a"><p>Absolutely. The adjustable strap lets you use it on your Shoulder & Neck, Back & Waist, Arm, Calf, and Thigh — 6 body zones with one device.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is it safe to use every day? <span class="faq-arr">▼</span></div><div class="faq-a"><p>Yes — designed for daily 10–15 minute sessions. Start on lower intensity and work up. Features an auto-shutoff timer for safe use.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">What if it doesn't work for me? <span class="faq-arr">▼</span></div><div class="faq-a"><p>We back every purchase with a full 30-Day Money-Back Guarantee. Try it for 30 days — if you're not satisfied, contact us for a full refund. No questions asked.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">How long does the battery last? <span class="faq-arr">▼</span></div><div class="faq-a"><p>Up to 3 hours per charge via USB. Fully charges in about 2 hours — overnight charging is simple and convenient.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. BUNDLE -->
+<section class="sec-dark" id="buy-now">
+  <div class="wrap">
+    <div class="chip">LIMITED TIME OFFER</div>
+    <h2>Choose Your Bundle & <em>Save Big</em></h2>
+    <p class="sub">More devices = more savings. Share relief with people you love.</p>
+    <div class="urgency-box" style="margin-top:24px">
+      <div class="urg-lbl">⏳ This offer expires in</div>
+      <div class="timer">
+        <div class="t-block"><div class="t-num" id="hrs">00</div><div class="t-lbl">HRS</div></div>
+        <span class="t-sep">:</span>
+        <div class="t-block"><div class="t-num" id="mins">00</div><div class="t-lbl">MIN</div></div>
+        <span class="t-sep">:</span>
+        <div class="t-block"><div class="t-num" id="secs">00</div><div class="t-lbl">SEC</div></div>
+      </div>
+    </div>
+    <div class="bundle-grid">
+      <div class="bc">
+        <div class="bc-head"><div><div class="bc-title">Starter</div><div class="bc-qty">1 Device</div></div></div>
+        <div class="bc-pr"><div class="bc-price">$59.99</div><div class="bc-orig">$119.99</div><div class="bc-save">Save 50%</div></div>
+        <ul class="bc-perks"><li>1x GripRelief Pro™</li><li>USB charging cable</li><li>User guide included</li><li>Free standard shipping</li></ul>
+        <button class="bc-btn" onclick="window.location.href='/cart/add?id=YOUR_VARIANT_ID&quantity=1'">Select Starter</button>
+      </div>
+      <div class="bc pop">
+        <div class="pop-tag">⭐ MOST POPULAR</div>
+        <div class="bc-head"><div><div class="bc-title">Value Pack</div><div class="bc-qty">2 Devices</div></div></div>
+        <div class="bc-pr"><div class="bc-price">$99.99</div><div class="bc-orig">$239.99</div><div class="bc-save">Save 58%</div></div>
+        <ul class="bc-perks"><li>2x GripRelief Pro™</li><li>2x USB cables</li><li>Storage pouches x2</li><li>Free priority shipping</li><li>VIP support access</li></ul>
+        <button class="bc-btn" onclick="window.location.href='/cart/add?id=YOUR_VARIANT_ID&quantity=2'">Select Value Pack</button>
+      </div>
+      <div class="bc">
+        <div class="bc-head"><div><div class="bc-title">Family Pack</div><div class="bc-qty">3 Devices</div></div></div>
+        <div class="bc-pr"><div class="bc-price">$139.99</div><div class="bc-orig">$359.99</div><div class="bc-save">Save 61%</div></div>
+        <ul class="bc-perks"><li>3x GripRelief Pro™</li><li>3x USB cables</li><li>Premium pouches x3</li><li>Free express shipping</li><li>Extended 1-yr warranty</li></ul>
+        <button class="bc-btn" onclick="window.location.href='/cart/add?id=YOUR_VARIANT_ID&quantity=3'">Select Family Pack</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;background:rgba(58,125,68,.1);border:1px solid rgba(58,125,68,.25);border-radius:12px;padding:13px">
+      <p style="color:var(--gbright);font-size:14px;font-weight:700">🚚 FREE SHIPPING on all orders today — Limited time only!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FINAL CTA -->
+<section class="final-sec">
+  <div class="wrap" style="position:relative;z-index:2;text-align:center">
+    <div class="chip">RISK-FREE · 30-DAY GUARANTEE</div>
+    <h2 style="margin-top:10px">Try It Risk-Free.<br><em>Nothing to Lose.</em></h2>
+    <p class="sub" style="max-width:460px;margin:0 auto">Join 14,163+ people who've said goodbye to muscle pain. Not thrilled in 30 days? We'll refund every penny — no questions, no hassle.</p>
+    <div class="guarantee">
+      <div class="g-icon">🛡️</div>
+      <div class="g-txt">
+        <h4>Iron-Clad 30-Day Money-Back Guarantee</h4>
+        <p>Try GripRelief Pro™ for a full 30 days. If you don't feel a real, noticeable difference — contact us for a complete refund. We take all the risk so you don't have to.</p>
+      </div>
+    </div>
+    <div style="max-width:460px;margin:0 auto">
+      <div class="price-box">
+        <div class="price-row"><div class="price-now">$59.99</div><div class="price-was">$119.99</div><div class="price-chip">SAVE $60</div></div>
+        <p class="price-note">Free shipping · 30-day guarantee · <strong>Ships within 24 hours</strong></p>
+      </div>
+      <a href="#buy-now" class="cta">🛒 Get Yours Today — $59.99</a>
+      <div class="trust-mini" style="margin-top:14px">
+        <span class="ti">🔒 Secure</span><span class="ti">🔄 30-Day Refund</span><span class="ti">🚚 Free Shipping</span><span class="ti">⭐ 4.9 Stars</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">GripRelief<span>Pro™</span></div>
+  <div class="f-links">
+    <a href="/pages/privacy-policy">Privacy Policy</a>
+    <a href="/pages/terms-of-service">Terms of Service</a>
+    <a href="/pages/shipping-policy">Shipping Policy</a>
+    <a href="/pages/refund-policy">Refund Policy</a>
+    <a href="/pages/contact">Contact</a>
+  </div>
+  <p class="f-copy">© 2025 GripRelief Pro™. All rights reserved. | support@griprelief.com<br>
+  <span style="font-size:11px;color:#1a2a1c">* Individual results may vary. This product is not intended to diagnose, treat, cure, or prevent any disease.</span></p>
+</footer>
+
+<div class="sticky" id="stk">
+  <div>
+    <div><span class="s-price">$59.99</span><span class="s-orig">$119.99</span></div>
+    <div class="s-sub">✓ Free Shipping · 30-Day Guarantee</div>
+  </div>
+  <button class="s-btn" onclick="document.getElementById('buy-now').scrollIntoView({behavior:'smooth'})">🛒 Order Now</button>
+</div>
+
+<script>
+// COUNTDOWN TIMER
+(function(){
+  let end = sessionStorage.getItem('grp_end');
+  if (!end) {
+    const d = new Date();
+    d.setHours(d.getHours() + 5);
+    d.setMinutes(d.getMinutes() + 43);
+    end = d.getTime();
+    sessionStorage.setItem('grp_end', end);
+  }
+  function tick() {
+    const diff = end - Date.now();
+    if (diff <= 0) { ['hrs','mins','secs'].forEach(id => document.getElementById(id).textContent = '00'); return; }
+    document.getElementById('hrs').textContent  = String(Math.floor(diff / 3600000)).padStart(2,'0');
+    document.getElementById('mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+    document.getElementById('secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// STICKY BAR
+const stk = document.getElementById('stk');
+const hero = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+  stk.classList.toggle('on', hero.getBoundingClientRect().bottom < 0);
+}, { passive: true });
+
+// FAQ ACCORDION
+function faq(el) {
+  const ans = el.nextElementSibling;
+  document.querySelectorAll('.faq-q.open').forEach(q => {
+    if (q !== el) { q.classList.remove('open'); q.nextElementSibling.classList.remove('show'); }
+  });
+  el.classList.toggle('open');
+  ans.classList.toggle('show');
+}
+
+// SCROLL ANIMATIONS
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.animation = 'fadeUp .6s ease forwards'; obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.pain-item,.step,.feat-card,.rv-card,.ben,.bc,.tc').forEach(el => {
+  el.style.opacity = '0'; obs.observe(el);
+});
+</script>
+</body>
+</html>
